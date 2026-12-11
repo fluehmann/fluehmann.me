@@ -1498,6 +1498,14 @@
             transform:translateY(-2px);
         }
 
+        #load-more-fallback .load-more-dots {
+            display:inline-block;
+            font-size:1.7em;
+            line-height:.65;
+            letter-spacing:.08em;
+            transform:translateY(-.04em);
+        }
+
         #load-more-fallback[disabled] {
             opacity:.45;
             cursor:wait;
@@ -3254,7 +3262,7 @@
         <!-- Hybrid index navigation. Infinite Scroll consumes the older link for
              three loads; JavaScript then reveals this complete page list. -->
       {block:Pagination}
-            {block:nextpage}<button id="load-more-fallback" type="button">Load more</button>{/block:nextpage}
+            {block:nextpage}<button id="load-more-fallback" type="button" aria-label="Load more posts"><span class="load-more-dots" aria-hidden="true">⋯</span><span class="sr-text">Load more posts</span></button>{/block:nextpage}
             <div class="pagination hybrid-pagination" data-current-page="{CurrentPage}" data-total-pages="{TotalPages}" aria-label="Page navigation">
                 <div class="page-navigation">
                     {block:previouspage}
@@ -3739,6 +3747,9 @@
                 var postLoaderShownAt = 0;
                 var postLoaderMinimumDuration = 650;
                 var postLoaderHideTimer = null;
+                var postLoaderWatchdogTimer = null;
+                var postLoaderTimedOut = false;
+                var postLoaderMaximumDuration = 4000;
                 var initialPage = parseInt($pagination.attr('data-current-page'), 10) || 1;
                 var totalPages = parseInt($pagination.attr('data-total-pages'), 10) || initialPage;
 
@@ -3746,15 +3757,22 @@
                 // dodecahedron reads as intentional rather than a visual flash.
                 function showPostLoader() {
                     window.clearTimeout(postLoaderHideTimer);
+                    window.clearTimeout(postLoaderWatchdogTimer);
+                    postLoaderTimedOut = false;
                     postLoaderShownAt = Date.now();
                     $dynamicPostLoader.addClass('is-loading').attr('aria-hidden', 'false');
                     $loadMoreFallback.prop('disabled', true);
+                    postLoaderWatchdogTimer = window.setTimeout(function() {
+                        postLoaderTimedOut = true;
+                        stopInfiniteScroll(Math.min(initialPage + automaticLoads, totalPages));
+                    }, postLoaderMaximumDuration);
                 }
 
                 function hidePostLoader() {
                     var remaining = Math.max(0, postLoaderMinimumDuration - (Date.now() - postLoaderShownAt));
 
                     window.clearTimeout(postLoaderHideTimer);
+                    window.clearTimeout(postLoaderWatchdogTimer);
                     postLoaderHideTimer = window.setTimeout(function() {
                         $dynamicPostLoader.removeClass('is-loading').attr('aria-hidden', 'true');
                         $loadMoreFallback.prop('disabled', false);
@@ -3775,6 +3793,8 @@
 
                 // Browser back/forward cache may restore a previously visible loader.
                 window.addEventListener('pageshow', function() {
+                    window.clearTimeout(postLoaderWatchdogTimer);
+                    postLoaderTimedOut = false;
                     $dynamicPostLoader.removeClass('is-loading').attr('aria-hidden', 'true');
                     $loadMoreFallback.prop('disabled', false);
                 });
@@ -3913,6 +3933,11 @@
                   },function( newElements ) {
                     // Successful page callback: enhance new posts, wait for images,
                     // append them to Isotope and stop after the configured limit.
+
+                    if (postLoaderTimedOut) {
+                        $('#infscr-loading').remove();
+                        return;
+                    }
 
                     automaticLoads += 1;
                     var currentLoadedPage = Math.min(initialPage + automaticLoads, totalPages);
