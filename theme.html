@@ -2715,6 +2715,25 @@
             }
         }
 
+        /* Desktop permalink image sizing.
+         * On desktop, tall photos are scaled proportionally so the complete
+         * image remains visible within the current viewport. The 70vh cap
+         * leaves room for the page header and metadata. Mobile is unchanged.
+         */
+        @media screen and (min-width:741px) {
+            body.permalink article > .media img,
+            body.permalink article > .stacked-photoset img,
+            body.permalink article .post-photoset img,
+            body.permalink article .post_media_photo_anchor img,
+            body.permalink article .post_media_photo {
+                width:auto;
+                height:auto;
+                max-width:100%;
+                max-height:70vh;
+                object-fit:contain;
+            }
+        }
+
         /* Wide permalink media sizes from the original Hatfield theme. */
         @media screen and (min-width:1175px) {
             .permalink article.post-audio {
