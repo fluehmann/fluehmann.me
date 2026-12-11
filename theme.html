@@ -507,6 +507,14 @@
             transition:opacity .2s ease;
         }
 
+        /* Brand typography marks the primary navigation entries; the geometric
+         * home symbol itself remains an SVG. */
+        #navigation .navigation-dodecahedron > a,
+        #navigation .navigation-about > a,
+        #navigation .navigation-random > a {
+            font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+        }
+
         #navigation .navigation-primary > a:hover,
         #navigation .navigation-primary > a:focus-visible {
             color:#fff;
@@ -525,8 +533,8 @@
             display:flex;
             align-items:center;
             justify-content:center;
-            width:44px;
-            height:44px;
+            width:56px;
+            height:56px;
             color:#fff;
             transition:opacity .2s ease;
         }
@@ -539,8 +547,8 @@
 
         .navigation-dodecahedron-clock {
             display:block;
-            width:44px;
-            height:44px;
+            width:56px;
+            height:56px;
             color:#fff;
             opacity:1;
         }
@@ -1117,11 +1125,13 @@
          */
         .post-owner-tools {
             display:none;
-            margin-top:var(--spacing);
-            padding-bottom:var(--spacing);
-            text-align:right;
-            font-size:.85em;
+            margin:.35rem 0 var(--spacing);
+            padding-bottom:0;
+            text-align:center;
+            font-size:.72em;
             line-height:1;
+            opacity:.45;
+            transition:opacity .2s ease;
         }
 
         html.tumblr-user-logged-in .post-owner-tools {
@@ -1133,7 +1143,13 @@
             text-decoration:none;
         }
 
-        .post-owner-tools .post-edit-link:hover {
+        .post-owner-tools:hover,
+        .post-owner-tools:focus-within {
+            opacity:.8;
+        }
+
+        .post-owner-tools .post-edit-link:hover,
+        .post-owner-tools .post-edit-link:focus-visible {
             color:{color:Text};
         }
         
@@ -1185,8 +1201,55 @@
             border:1px solid var(--text);
         }
 
+        /* Permalink navigation uses the same two-button hierarchy as the
+         * pagination footer: Present on the left, Past on the right. */
+        .permalink-navigation {
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:.75rem;
+            width:100%;
+            min-height:0;
+            margin:var(--outer-margin) auto .5rem;
+            font-family:inherit;
+            font-size:inherit;
+            font-weight:normal;
+            text-align:center;
+        }
+
+        .permalink-navigation > div {
+            display:block;
+            float:none;
+        }
+
+        .permalink-navigation a {
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            min-width:8rem;
+            min-height:2.5em;
+            padding:.25em .6em;
+            border:1px solid var(--text);
+            box-sizing:border-box;
+            text-decoration:none;
+        }
+
+        /* Keep Present and Past as equal-width controls. This gives the longer
+         * “Present” label the same visual weight as the shorter “Past” label. */
+        .hybrid-pagination .page-navigation a,
+        .permalink-navigation a {
+            width:8rem;
+            min-width:8rem;
+            font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+            font-size:.95em;
+            font-weight:400;
+            letter-spacing:-.04em;
+        }
+
         .hybrid-pagination .pages a:hover,
-        .hybrid-pagination .page-navigation a:hover {
+        .hybrid-pagination .page-navigation a:hover,
+        .permalink-navigation a:hover,
+        .permalink-navigation a:focus-visible {
             text-decoration:underline;
         }
 
@@ -1401,6 +1464,11 @@
             transform-origin:50% 50%;
         }
 
+        #back-to-top span {
+            font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+            letter-spacing:-.04em;
+        }
+
         /* A single half-turn makes the hourglass feel mechanically reset. */
         #back-to-top.is-rewinding .rewind-hourglass {
             animation:rewind-hourglass-flip .55s ease-in-out both;
@@ -1446,6 +1514,18 @@
 
         #site-footer p {
             margin:0;
+        }
+
+        #site-footer .footer-author {
+            margin-bottom:.35rem;
+            font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+            font-size:1.15em;
+            letter-spacing:-.04em;
+            line-height:1.2;
+        }
+
+        #site-footer .footer-copyright {
+            margin-bottom:.75rem;
         }
 
         .footer-dodecahedron {
@@ -2103,7 +2183,7 @@
             font-size:13px;
         }
         
-        .permalink .post-navigation {
+        .permalink .post-navigation:not(.permalink-navigation) {
             text-align:right;
         }
         
@@ -2111,11 +2191,11 @@
             margin:0 7px;
         }
         
-        .post-navigation .stash-prev-btn {
+        .post-navigation:not(.permalink-navigation) .stash-prev-btn {
             float:left;
         }
         
-        .post-navigation .stash-next-btn {
+        .post-navigation:not(.permalink-navigation) .stash-next-btn {
             float:right;
         }
         
@@ -2232,8 +2312,8 @@
 
             #navigation .navigation-dodecahedron > a,
             .navigation-dodecahedron-clock {
-                width:34px;
-                height:34px;
+                width:44px;
+                height:44px;
             }
 
             #header .logo a {
@@ -2541,21 +2621,6 @@
             .modal-photo-full .stash-overlay.photoset .stash-post-meta,
             .modal-photo-full .stash-overlay.photoset-grid .stash-post-meta {
                 padding:30px 0;
-            }
-
-            .permalink .stash-prev-btn,
-            .permalink .stash-next-btn {
-                position:fixed;
-                top:50%;
-                transform:translateY(-50%);
-            }
-
-            .permalink .stash-prev-btn {
-                left:var(--outer-margin);
-            }
-
-            .permalink .stash-next-btn {
-                right:var(--outer-margin);
             }
 
             .icon {
@@ -3054,16 +3119,16 @@
             <!-- Previous/next post navigation and owner-only edit shortcut. -->
             {block:PermalinkPage}
                 {block:PermalinkPagination}
-                <div class="post-navigation">
+                <div class="post-navigation permalink-navigation" aria-label="Post navigation">
                     {block:NextPost}
-                        <div class='stash-prev-btn' title="Previous post">
-                            <a href="{NextPost}"><svg class="icon icon-nextPost"><use xlink:href="#icon-nextPost"></use></svg></a>
+                        <div class='stash-prev-btn' title="Present">
+                            <a class="pagination-prev" href="{NextPost}">← Present</a>
                         </div>
                     {/block:NextPost}
 
                     {block:PreviousPost}
-                        <div class='stash-next-btn' title="Next post">
-                            <a href="{PreviousPost}"><svg class="icon icon-prevPost"><use xlink:href="#icon-prevPost"></use></svg></a>
+                        <div class='stash-next-btn' title="Past">
+                            <a class="pagination-next" href="{PreviousPost}">Past →</a>
                         </div>
                     {/block:PreviousPost}
                 </div>
@@ -3107,8 +3172,9 @@
                 
         <!-- Site footer always follows posts, fallback controls and pagination. -->
         <footer id="site-footer">
-            <p>&copy; {CopyrightYears} Simon Flühmann.<br>
-            Words, pictures, links, yada yada - one ordinary guy living the life in the early 21st century.</p>
+            <p class="footer-author">Simon Flühmann</p>
+            <p class="footer-copyright">&copy; {CopyrightYears}</p>
+            <p class="footer-message">Words, pictures, links, yada yada - one ordinary guy living the life in the early 21st century.</p>
             <svg class="footer-dodecahedron ticking-dodecahedron" aria-hidden="true"><use href="#icon-dodecahedron" xlink:href="#icon-dodecahedron"></use></svg>
         </footer>
     </main>
