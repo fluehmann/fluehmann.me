@@ -1004,11 +1004,34 @@
         
         /* Date, tags and permalink form the shared metadata stack below captions. */
         article .post-date {
-            margin-top:var(--spacing);
+            margin:0;
             color:darkgray;
             font-size:.85em;
             line-height:1.4;
             font-style:normal;
+        }
+
+        /* Caption, date and tags form one quiet metadata stack. Permalink pages
+         * keep their date eyebrow above the media and show only tags below. */
+        article .post-meta {
+            margin-top:.75rem;
+        }
+
+        article .post-meta .post-date {
+            margin:0 0 .25rem;
+        }
+
+        article .post-meta .tags {
+            padding:0 0 var(--spacing);
+            margin:0;
+        }
+
+        article .post-meta:has(.tags:empty) {
+            display:none;
+        }
+
+        body.permalink article .post-meta:not(:has(.tags a)) {
+            display:none;
         }
 
         article .post-date a {
@@ -2957,6 +2980,26 @@
                         </li>
                     {/block:FeaturedTags}
                 {/block:HasFeaturedTags}
+                <!-- Tumblr has no theme variable for enumerating archive years.
+                     Keep this small year index intentionally static and append it
+                     after the existing featured tags. -->
+                <li class="navigation-tag navigation-year"><a href="/archive/2010/12">#2010</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2011/12">#2011</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2012/12">#2012</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2013/12">#2013</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2014/12">#2014</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2015/12">#2015</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2016/12">#2016</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2017/12">#2017</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2018/12">#2018</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2019/12">#2019</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2020/12">#2020</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2021/12">#2021</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2022/12">#2022</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2023/12">#2023</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2024/12">#2024</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2025/12">#2025</a></li>
+                <li class="navigation-tag navigation-year"><a href="/archive/2026/12">#2026</a></li>
             </ul>
         </nav>
         {/block:ifnavigation}
@@ -3145,25 +3188,27 @@
                 {/block:RebloggedFrom}
             </div>
 
-            <!-- Index pages place the date after the caption and before tags. -->
-            {block:IndexPage}
-                {block:Date}
-                <div class="post-date">
-                    <a href="{Permalink}" title="Permalink">
-                        <time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{TimeAgo}, {DayOfWeek} {DayOfMonthWithZero}.{MonthNumberWithZero}.{Year}</time>
-                    </a>
+            <!-- Shared post metadata: index pages show date then tags; permalink
+                 pages show tags here because their date already sits above media. -->
+            <div class="post-meta">
+                {block:IndexPage}
+                    {block:Date}
+                    <div class="post-date">
+                        <a href="{Permalink}" title="Permalink">
+                            <time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{TimeAgo}, {DayOfWeek} {DayOfMonthWithZero}.{MonthNumberWithZero}.{Year}</time>
+                        </a>
+                    </div>
+                    {/block:Date}
+                {/block:IndexPage}
+
+                <div class="tags">
+                    {block:HasTags}
+                        {block:Tags}
+                        <a href="{TagURL}">#{Tag}</a>
+                        {/block:Tags}
+                    {/block:HasTags}
+                    {block:IndexPage}<a class="permalink-link" href="{Permalink}" aria-label="Permalink" title="Permalink">⋯</a>{/block:IndexPage}
                 </div>
-                {/block:Date}
-            {/block:IndexPage}
-            
-            <!-- Tags are followed by the compact ellipsis permalink on indexes. -->
-            <div class="tags">
-                {block:HasTags}
-                    {block:Tags}
-                    <a href="{TagURL}">#{Tag}</a>
-                    {/block:Tags}
-                {/block:HasTags}
-                {block:IndexPage}<a class="permalink-link" href="{Permalink}" aria-label="Permalink" title="Permalink">⋯</a>{/block:IndexPage}
             </div>
             
             <!-- Previous/next post navigation and owner-only edit shortcut. -->
