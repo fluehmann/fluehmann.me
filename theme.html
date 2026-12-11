@@ -2716,20 +2716,33 @@
         }
 
         /* Desktop permalink image sizing.
-         * On desktop, tall photos are scaled proportionally so the complete
-         * image remains visible within the current viewport. The 70vh cap
-         * leaves room for the page header and metadata. Mobile is unchanged.
+         * Tall photos are scaled down proportionally until their complete
+         * original image fits within the viewport. The image is never cropped:
+         * width and height remain automatic, while both dimensions are capped.
+         * Mobile is unchanged.
          */
         @media screen and (min-width:741px) {
+            body.permalink article > .media,
+            body.permalink article > .stacked-photoset,
+            body.permalink article .post-photoset .npf_col,
+            body.permalink article .post_media_photo_anchor {
+                height:auto !important;
+                max-height:none !important;
+                overflow:visible !important;
+            }
+
             body.permalink article > .media img,
             body.permalink article > .stacked-photoset img,
             body.permalink article .post-photoset img,
             body.permalink article .post_media_photo_anchor img,
             body.permalink article .post_media_photo {
-                width:auto;
-                height:auto;
-                max-width:100%;
-                max-height:70vh;
+                display:block;
+                width:auto !important;
+                height:auto !important;
+                max-width:100% !important;
+                max-height:70vh !important;
+                margin-left:auto;
+                margin-right:auto;
                 object-fit:contain;
             }
         }
