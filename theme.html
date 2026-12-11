@@ -507,6 +507,13 @@
             transition:opacity .2s ease;
         }
 
+        /* Brand typography marks the home control and the main About entry;
+         * the geometric home symbol itself remains an SVG. */
+        #navigation .navigation-dodecahedron > a,
+        #navigation .navigation-about > a {
+            font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+        }
+
         #navigation .navigation-primary > a:hover,
         #navigation .navigation-primary > a:focus-visible {
             color:#fff;
@@ -1226,6 +1233,18 @@
             text-decoration:none;
         }
 
+        /* Keep Present and Past as equal-width controls. This gives the longer
+         * “Present” label the same visual weight as the shorter “Past” label. */
+        .hybrid-pagination .page-navigation a,
+        .permalink-navigation a {
+            width:8rem;
+            min-width:8rem;
+            font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+            font-size:.95em;
+            font-weight:400;
+            letter-spacing:-.04em;
+        }
+
         .hybrid-pagination .pages a:hover,
         .hybrid-pagination .page-navigation a:hover,
         .permalink-navigation a:hover,
@@ -1442,6 +1461,11 @@
             font-size:14px;
             line-height:1;
             transform-origin:50% 50%;
+        }
+
+        #back-to-top span {
+            font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+            letter-spacing:-.04em;
         }
 
         /* A single half-turn makes the hourglass feel mechanically reset. */
