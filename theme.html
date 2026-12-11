@@ -1269,6 +1269,30 @@
             transform:translateY(-2px);
         }
 
+        /* Curved time arrows echo the rewind control and are intentionally
+         * larger than the labels so they read clearly at a glance. */
+        .hybrid-pagination .page-navigation .pagination-prev::before,
+        .permalink-navigation .pagination-prev::before {
+            content:"↶";
+            display:inline-block;
+            margin-right:.3em;
+            font-size:1.6em;
+            font-weight:700;
+            line-height:0;
+            vertical-align:-.08em;
+        }
+
+        .hybrid-pagination .page-navigation .pagination-next::after,
+        .permalink-navigation .pagination-next::after {
+            content:"↷";
+            display:inline-block;
+            margin-left:.3em;
+            font-size:1.6em;
+            font-weight:700;
+            line-height:0;
+            vertical-align:-.08em;
+        }
+
         /* The active page keeps the quiet number treatment, but its square
          * selection marker becomes a simple circle. */
         .hybrid-pagination .pages .current_page {
@@ -3148,13 +3172,13 @@
                 <div class="post-navigation permalink-navigation" aria-label="Post navigation">
                     {block:NextPost}
                         <div class='stash-prev-btn' title="PRESENT">
-                            <a class="pagination-prev" href="{NextPost}">← PRESENT</a>
+                            <a class="pagination-prev" href="{NextPost}">PRESENT</a>
                         </div>
                     {/block:NextPost}
 
                     {block:PreviousPost}
                         <div class='stash-next-btn' title="PAST">
-                            <a class="pagination-next" href="{PreviousPost}">PAST →</a>
+                            <a class="pagination-next" href="{PreviousPost}">PAST</a>
                         </div>
                     {/block:PreviousPost}
                 </div>
@@ -3177,10 +3201,10 @@
             <div class="pagination hybrid-pagination" data-current-page="{CurrentPage}" data-total-pages="{TotalPages}" aria-label="Page navigation">
                 <div class="page-navigation">
                     {block:previouspage}
-                    <a class="pagination-prev" href="{previouspage}">← PRESENT</a>
+                    <a class="pagination-prev" href="{previouspage}">PRESENT</a>
                     {/block:previouspage}
                     {block:nextpage}
-                    <a class="older pagination-next" href="{nextpage}">PAST →</a>
+                    <a class="older pagination-next" href="{nextpage}">PAST</a>
                     {/block:nextpage}
                 </div>
                 <div class="pages">
@@ -3755,7 +3779,7 @@
                         $('<a>', {
                             'class': 'pagination-prev',
                             'href': getPageUrl(currentPage - 1),
-                            'text': '← PRESENT'
+                            'text': 'PRESENT'
                         }).appendTo($pageNavigation);
                     }
 
@@ -3763,7 +3787,7 @@
                         $('<a>', {
                             'class': 'older pagination-next',
                             'href': getPageUrl(currentPage + 1),
-                            'text': 'PAST →'
+                            'text': 'PAST'
                         }).appendTo($pageNavigation);
                     }
 
