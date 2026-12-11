@@ -805,11 +805,11 @@
             width: auto !important;
             margin: 0 auto;
             float: none;
-            max-width: 960px !important;
+            max-width: 1280px !important;
         }
         
         .permalink .post-text {
-            max-width:960px;
+            max-width:1280px;
         }
         
         article .quote,
@@ -2715,52 +2715,46 @@
             }
         }
 
-        /* Desktop permalink media sizing.
-         * The original Hatfield rules forced 900–1080px minimum widths on
-         * permalink articles and video iframes. On narrower desktop windows
-         * that produced horizontal overflow. Keep the mobile layout untouched;
-         * desktop permalink content now fits comfortably within one viewport.
+        /* Desktop permalink image sizing.
+         * On desktop, tall photos are scaled proportionally so the complete
+         * image remains visible within the current viewport. The 70vh cap
+         * leaves room for the page header and metadata. Mobile is unchanged.
          */
         @media screen and (min-width:741px) {
-            body.permalink #posts article,
-            .permalink article {
-                width:100% !important;
-                max-width:960px !important;
-                min-width:0 !important;
-            }
-
-            .permalink .post-text {
-                max-width:960px;
-            }
-
-            body.permalink article > .media,
-            body.permalink article > .stacked-photoset,
-            body.permalink article > .post-video,
-            body.permalink article > .post-audio,
-            body.permalink article > figure {
-                width:100%;
-                max-width:960px;
-                margin-left:auto;
-                margin-right:auto;
-            }
-
             body.permalink article > .media img,
             body.permalink article > .stacked-photoset img,
+            body.permalink article .post-photoset img,
             body.permalink article .post_media_photo_anchor img,
             body.permalink article .post_media_photo {
-                max-width:100%;
+                width:auto;
                 height:auto;
-            }
-
-            body.permalink article.post-video figure iframe {
-                min-width:0 !important;
                 max-width:100%;
+                max-height:70vh;
+                object-fit:contain;
             }
         }
 
+        /* Wide permalink media sizes from the original Hatfield theme. */
         @media screen and (min-width:1175px) {
             .permalink article.post-audio {
-                width:600px !important;
+                width:600px;
+            }
+        }
+
+        @media screen and (min-width:1275px) {
+            body.permalink article.post-video figure iframe {
+                min-width:900px;
+            }
+
+            .permalink article {
+                min-width:900px;
+            }
+        }
+
+        @media screen and (min-width:1675px) {
+            body.permalink article.post-video figure iframe,
+            .permalink .post-video {
+                min-width:1080px;
             }
         }
 
