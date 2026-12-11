@@ -525,8 +525,8 @@
             display:flex;
             align-items:center;
             justify-content:center;
-            width:44px;
-            height:44px;
+            width:56px;
+            height:56px;
             color:#fff;
             transition:opacity .2s ease;
         }
@@ -539,8 +539,8 @@
 
         .navigation-dodecahedron-clock {
             display:block;
-            width:44px;
-            height:44px;
+            width:56px;
+            height:56px;
             color:#fff;
             opacity:1;
         }
@@ -1491,6 +1491,18 @@
             margin:0;
         }
 
+        #site-footer .footer-author {
+            margin-bottom:.35rem;
+            font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+            font-size:1.15em;
+            letter-spacing:-.04em;
+            line-height:1.2;
+        }
+
+        #site-footer .footer-copyright {
+            margin-bottom:.75rem;
+        }
+
         .footer-dodecahedron {
             display:block;
             width:44px;
@@ -2275,8 +2287,8 @@
 
             #navigation .navigation-dodecahedron > a,
             .navigation-dodecahedron-clock {
-                width:34px;
-                height:34px;
+                width:44px;
+                height:44px;
             }
 
             #header .logo a {
@@ -3135,8 +3147,9 @@
                 
         <!-- Site footer always follows posts, fallback controls and pagination. -->
         <footer id="site-footer">
-            <p>&copy; {CopyrightYears} Simon Flühmann.<br>
-            Words, pictures, links, yada yada - one ordinary guy living the life in the early 21st century.</p>
+            <p class="footer-author">Simon Flühmann</p>
+            <p class="footer-copyright">&copy; {CopyrightYears}</p>
+            <p class="footer-message">Words, pictures, links, yada yada - one ordinary guy living the life in the early 21st century.</p>
             <svg class="footer-dodecahedron ticking-dodecahedron" aria-hidden="true"><use href="#icon-dodecahedron" xlink:href="#icon-dodecahedron"></use></svg>
         </footer>
     </main>
