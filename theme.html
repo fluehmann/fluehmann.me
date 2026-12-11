@@ -513,6 +513,7 @@
         #navigation .navigation-about > a,
         #navigation .navigation-random > a {
             font-family:"Euclid Mono Vanguard", "Courier New", monospace;
+            font-weight:700;
         }
 
         #navigation .navigation-primary > a:hover,
@@ -1234,26 +1235,49 @@
             text-decoration:none;
         }
 
-        /* Keep Present and Past as equal-width controls. This gives the longer
-         * “Present” label the same visual weight as the shorter “Past” label. */
+        /* Present and Past use the same compact pill treatment as REWIND. The
+         * equal fixed width gives the longer PRESENT label balanced weight. */
         .hybrid-pagination .page-navigation a,
         .permalink-navigation a {
             width:8rem;
             min-width:8rem;
+            min-height:44px;
+            padding:.7rem 1rem;
+            border:1px solid {color:Text};
+            border-radius:999px;
+            color:{color:Background};
+            background:{color:Text};
+            box-shadow:0 8px 24px rgba(0,0,0,.28);
+            cursor:pointer;
             font-family:"Euclid Mono Vanguard", "Courier New", monospace;
-            font-size:.95em;
-            font-weight:400;
-            letter-spacing:-.04em;
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:.08em;
+            line-height:1;
+            text-decoration:none;
+            white-space:nowrap;
+            transition:opacity .2s ease, color .2s ease, background-color .2s ease, transform .2s ease;
         }
 
-        .hybrid-pagination .pages a:hover,
         .hybrid-pagination .page-navigation a:hover,
+        .hybrid-pagination .page-navigation a:focus-visible,
         .permalink-navigation a:hover,
         .permalink-navigation a:focus-visible {
-            text-decoration:underline;
+            color:{color:Text};
+            background:{color:Background};
+            text-decoration:none;
+            transform:translateY(-2px);
         }
 
+        /* The active page keeps the quiet number treatment, but its square
+         * selection marker becomes a simple circle. */
         .hybrid-pagination .pages .current_page {
+            width:44px;
+            min-width:44px;
+            height:44px;
+            min-height:44px;
+            padding:0;
+            border-radius:50%;
             color:var(--background-color);
             background:var(--text);
             font-weight:600;
@@ -1450,7 +1474,7 @@
             transform:translateX(-50%);
             font-family:inherit;
             font-size:12px;
-            font-weight:600;
+            font-weight:700;
             line-height:1;
             letter-spacing:.08em;
             white-space:nowrap;
@@ -1466,7 +1490,8 @@
 
         #back-to-top span {
             font-family:"Euclid Mono Vanguard", "Courier New", monospace;
-            letter-spacing:-.04em;
+            font-weight:700;
+            letter-spacing:.08em;
         }
 
         /* A single half-turn makes the hourglass feel mechanically reset. */
@@ -1519,7 +1544,8 @@
         #site-footer .footer-author {
             margin-bottom:.35rem;
             font-family:"Euclid Mono Vanguard", "Courier New", monospace;
-            font-size:1.15em;
+            font-size:1.2em;
+            font-weight:700;
             letter-spacing:-.04em;
             line-height:1.2;
         }
@@ -3121,14 +3147,14 @@
                 {block:PermalinkPagination}
                 <div class="post-navigation permalink-navigation" aria-label="Post navigation">
                     {block:NextPost}
-                        <div class='stash-prev-btn' title="Present">
-                            <a class="pagination-prev" href="{NextPost}">← Present</a>
+                        <div class='stash-prev-btn' title="PRESENT">
+                            <a class="pagination-prev" href="{NextPost}">← PRESENT</a>
                         </div>
                     {/block:NextPost}
 
                     {block:PreviousPost}
-                        <div class='stash-next-btn' title="Past">
-                            <a class="pagination-next" href="{PreviousPost}">Past →</a>
+                        <div class='stash-next-btn' title="PAST">
+                            <a class="pagination-next" href="{PreviousPost}">PAST →</a>
                         </div>
                     {/block:PreviousPost}
                 </div>
@@ -3151,10 +3177,10 @@
             <div class="pagination hybrid-pagination" data-current-page="{CurrentPage}" data-total-pages="{TotalPages}" aria-label="Page navigation">
                 <div class="page-navigation">
                     {block:previouspage}
-                    <a class="pagination-prev" href="{previouspage}">← Present</a>
+                    <a class="pagination-prev" href="{previouspage}">← PRESENT</a>
                     {/block:previouspage}
                     {block:nextpage}
-                    <a class="older pagination-next" href="{nextpage}">Past →</a>
+                    <a class="older pagination-next" href="{nextpage}">PAST →</a>
                     {/block:nextpage}
                 </div>
                 <div class="pages">
@@ -3729,7 +3755,7 @@
                         $('<a>', {
                             'class': 'pagination-prev',
                             'href': getPageUrl(currentPage - 1),
-                            'text': '← Present'
+                            'text': '← PRESENT'
                         }).appendTo($pageNavigation);
                     }
 
@@ -3737,7 +3763,7 @@
                         $('<a>', {
                             'class': 'older pagination-next',
                             'href': getPageUrl(currentPage + 1),
-                            'text': 'Past →'
+                            'text': 'PAST →'
                         }).appendTo($pageNavigation);
                     }
 
