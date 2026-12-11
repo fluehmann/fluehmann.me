@@ -1117,11 +1117,13 @@
          */
         .post-owner-tools {
             display:none;
-            margin-top:var(--spacing);
-            padding-bottom:var(--spacing);
-            text-align:right;
-            font-size:.85em;
+            margin:.35rem 0 var(--spacing);
+            padding-bottom:0;
+            text-align:center;
+            font-size:.72em;
             line-height:1;
+            opacity:.45;
+            transition:opacity .2s ease;
         }
 
         html.tumblr-user-logged-in .post-owner-tools {
@@ -1133,7 +1135,13 @@
             text-decoration:none;
         }
 
-        .post-owner-tools .post-edit-link:hover {
+        .post-owner-tools:hover,
+        .post-owner-tools:focus-within {
+            opacity:.8;
+        }
+
+        .post-owner-tools .post-edit-link:hover,
+        .post-owner-tools .post-edit-link:focus-visible {
             color:{color:Text};
         }
         
@@ -1185,8 +1193,43 @@
             border:1px solid var(--text);
         }
 
+        /* Permalink navigation uses the same two-button hierarchy as the
+         * pagination footer: Present on the left, Past on the right. */
+        .permalink-navigation {
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:.75rem;
+            width:100%;
+            min-height:0;
+            margin:var(--outer-margin) auto .5rem;
+            font-family:inherit;
+            font-size:inherit;
+            font-weight:normal;
+            text-align:center;
+        }
+
+        .permalink-navigation > div {
+            display:block;
+            float:none;
+        }
+
+        .permalink-navigation a {
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            min-width:8rem;
+            min-height:2.5em;
+            padding:.25em .6em;
+            border:1px solid var(--text);
+            box-sizing:border-box;
+            text-decoration:none;
+        }
+
         .hybrid-pagination .pages a:hover,
-        .hybrid-pagination .page-navigation a:hover {
+        .hybrid-pagination .page-navigation a:hover,
+        .permalink-navigation a:hover,
+        .permalink-navigation a:focus-visible {
             text-decoration:underline;
         }
 
@@ -2103,7 +2146,7 @@
             font-size:13px;
         }
         
-        .permalink .post-navigation {
+        .permalink .post-navigation:not(.permalink-navigation) {
             text-align:right;
         }
         
@@ -2111,11 +2154,11 @@
             margin:0 7px;
         }
         
-        .post-navigation .stash-prev-btn {
+        .post-navigation:not(.permalink-navigation) .stash-prev-btn {
             float:left;
         }
         
-        .post-navigation .stash-next-btn {
+        .post-navigation:not(.permalink-navigation) .stash-next-btn {
             float:right;
         }
         
@@ -2541,21 +2584,6 @@
             .modal-photo-full .stash-overlay.photoset .stash-post-meta,
             .modal-photo-full .stash-overlay.photoset-grid .stash-post-meta {
                 padding:30px 0;
-            }
-
-            .permalink .stash-prev-btn,
-            .permalink .stash-next-btn {
-                position:fixed;
-                top:50%;
-                transform:translateY(-50%);
-            }
-
-            .permalink .stash-prev-btn {
-                left:var(--outer-margin);
-            }
-
-            .permalink .stash-next-btn {
-                right:var(--outer-margin);
             }
 
             .icon {
@@ -3054,16 +3082,16 @@
             <!-- Previous/next post navigation and owner-only edit shortcut. -->
             {block:PermalinkPage}
                 {block:PermalinkPagination}
-                <div class="post-navigation">
+                <div class="post-navigation permalink-navigation" aria-label="Post navigation">
                     {block:NextPost}
-                        <div class='stash-prev-btn' title="Previous post">
-                            <a href="{NextPost}"><svg class="icon icon-nextPost"><use xlink:href="#icon-nextPost"></use></svg></a>
+                        <div class='stash-prev-btn' title="Present">
+                            <a class="pagination-prev" href="{NextPost}">← Present</a>
                         </div>
                     {/block:NextPost}
 
                     {block:PreviousPost}
-                        <div class='stash-next-btn' title="Next post">
-                            <a href="{PreviousPost}"><svg class="icon icon-prevPost"><use xlink:href="#icon-prevPost"></use></svg></a>
+                        <div class='stash-next-btn' title="Past">
+                            <a class="pagination-next" href="{PreviousPost}">Past →</a>
                         </div>
                     {/block:PreviousPost}
                 </div>
